@@ -40,7 +40,7 @@
     "@iconify-json/heroicons": "^1.2.3",
     "@tailwindcss/vite": "^4.3.3",
     "alpinejs": "^3.17.5",
-    "astro": "^7.4.2",
+    "astro": "^7.4.14",
     "astro-icon": "^1.2.0",
     "astro-leaflet": "^1.12.0",
     "astro-masonry": "^1.2.2",

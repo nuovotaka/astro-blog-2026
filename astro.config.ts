@@ -1,11 +1,13 @@
+
 import { defineConfig } from 'astro/config'
+import { unified } from '@astrojs/markdown-remark'
+
 import sitemap from '@astrojs/sitemap'
 import mdx from '@astrojs/mdx'
 import tailwindcss from '@tailwindcss/vite'
 import alpinejs from '@astrojs/alpinejs'
 import robotsTxt from 'astro-robots-txt'
 import plantuml from 'astro-plantuml'
-import { unified } from '@astrojs/markdown-remark';
 import remarkMath from 'remark-math'
 import remarkEmoji from 'remark-emoji'
 import rehypeKatex from 'rehype-katex'
@@ -14,19 +16,34 @@ import { remarkDiagram } from './remark-plugins/remark-diagram.mjs'
 import icon from 'astro-icon'
 import markdoc from '@astrojs/markdoc'
 
+const processor = unified({
+  remarkPlugins: [
+    remarkReadingTime,
+    remarkMath,
+    remarkDiagram,
+    remarkEmoji
+  ],
+  rehypePlugins: [
+    rehypeKatex
+  ]
+})
+
 // https://astro.build/config
 export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
     optimizeDeps: {
-      include: ['astro-leaflet > leaflet'],
+      include: ['astro-leaflet > leaflet']
     }
   },
+
   site: 'https://blog.nuovotaka.com/',
   base: '/',
+
   image: {
     layout: 'constrained'
   },
+
   integrations: [
     icon(),
     sitemap(),
@@ -36,10 +53,9 @@ export default defineConfig({
     mdx(),
     plantuml()
   ],
+
   markdown: {
-    processor: unified(),
-    remarkPlugins: [remarkReadingTime, remarkMath, remarkDiagram, remarkEmoji],
-    rehypePlugins: [rehypeKatex],
+    processor,
     shikiConfig: {
       themes: {
         light: 'github-light',
@@ -49,5 +65,6 @@ export default defineConfig({
       wrap: true
     }
   },
+
   scopedStyleStrategy: 'where'
 })
